@@ -1,0 +1,16 @@
+sweep,state,policy_action,value,supported
+0,A,1,0.0,True
+0,B,0,0.0,True
+0,C,1,0.0,True
+0,D,1,0.0,True
+0,E,0,0.0,True
+1,A,1,-0.3333333333333333,True
+1,B,0,0.0,True
+1,C,1,0.0,True
+1,D,1,0.0,True
+1,E,0,0.0,True
+2,A,1,-0.3333333333333333,True
+2,B,0,0.0,True
+2,C,1,0.0,True
+2,D,1,0.0,True
+2,E,0,0.0,True

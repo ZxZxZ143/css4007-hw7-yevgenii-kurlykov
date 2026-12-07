@@ -1,0 +1,9 @@
+game,step,state,action,next_state,reward,full_return
+1,1,A,1,B,0.0,1.0
+1,2,B,0,END,1.0,1.0
+2,1,A,1,END,-1.0,-1.0
+3,1,C,1,D,0.0,0.0
+3,2,D,1,E,0.0,0.0
+3,3,E,0,END,0.0,0.0
+4,1,A,1,B,0.0,-1.0
+4,2,B,0,END,-1.0,-1.0

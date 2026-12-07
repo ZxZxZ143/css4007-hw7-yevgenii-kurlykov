@@ -1,0 +1,6 @@
+state,model_based_v2,monte_carlo,td_pass2,q_hit,q_stick,hit_observed,stick_observed,greedy_action
+A,-0.3333333333333333,-0.3333333333333333,-0.14003000000000002,-0.13922,0.0,True,False,Stick
+B,0.0,0.0,-0.018100000000000005,0.0,-0.018100000000000005,False,True,Hit
+C,0.0,0.0,0.0,0.0,0.0,True,False,Tie
+D,0.0,0.0,0.0,0.0,0.0,True,False,Tie
+E,0.0,0.0,0.0,0.0,0.0,False,True,Tie
