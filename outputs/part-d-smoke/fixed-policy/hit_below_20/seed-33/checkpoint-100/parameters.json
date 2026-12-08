@@ -1,0 +1,12 @@
+{
+  "checkpoint": 100,
+  "gamma": 1.0,
+  "alpha": 0.1,
+  "policy": "hit_below_20",
+  "initialization": 0,
+  "input_sha256": "ed241bd874b912be0dcc26a8c7bb0098de393a188561855c1a763461fd9912b2",
+  "history_passes": 1,
+  "common_history_for_all_three_methods": true,
+  "incomplete_mc_episodes": "excluded",
+  "cutoff_td_model": "bootstrap/empirical nonterminal transition"
+}

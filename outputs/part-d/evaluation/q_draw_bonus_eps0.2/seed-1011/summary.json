@@ -1,0 +1,38 @@
+{
+  "config": {
+    "experiment": "additional",
+    "policy": "q_draw_bonus_eps0.2",
+    "seed": 1011,
+    "games": 10000,
+    "reward_scheme": "standard",
+    "epsilon": null,
+    "gamma": 1.0,
+    "alpha": 0.1,
+    "action_limit": 100,
+    "environment": "Blackjack-v1",
+    "natural": false,
+    "sab": false,
+    "training_seed": 11
+  },
+  "metrics": {
+    "requested_games": 10000,
+    "completed_games": 10000,
+    "wins": 4200,
+    "losses": 4872,
+    "draws": 928,
+    "truncated_games": 0,
+    "safety_cutoffs": 0,
+    "excluded_games": 0,
+    "win_rate": 0.42,
+    "loss_rate": 0.4872,
+    "draw_rate": 0.0928,
+    "mean_raw_reward": -0.0672,
+    "mean_draw_bonus_utility": -0.0208,
+    "unvisited_state_decisions": 0,
+    "unvisited_action_decisions": 0
+  },
+  "q_fingerprint_before": "98a13eee6f008dab307f30f38d2039cb2887e40f1b3a725c909d21908c2da26d",
+  "q_fingerprint_after": "98a13eee6f008dab307f30f38d2039cb2887e40f1b3a725c909d21908c2da26d",
+  "action_rng_seed": 8593263707499101074,
+  "unknown_state_behavior": "both Q=0; seeded uniform greedy tie; no insertion"
+}

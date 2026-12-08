@@ -1,0 +1,362 @@
+{
+  "status": "passed",
+  "independent_of_learning_classes": true,
+  "smoke": false,
+  "run_count": 36,
+  "games": 840000,
+  "transitions": 1327789,
+  "runs": [
+    {
+      "path": "fixed-policy\\hit_below_17\\seed-11",
+      "games": 10000,
+      "transitions": 16219,
+      "checkpoints_checked": [
+        100,
+        1000,
+        10000
+      ],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "fixed-policy\\hit_below_17\\seed-22",
+      "games": 10000,
+      "transitions": 16225,
+      "checkpoints_checked": [
+        100,
+        1000,
+        10000
+      ],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "fixed-policy\\hit_below_17\\seed-33",
+      "games": 10000,
+      "transitions": 16180,
+      "checkpoints_checked": [
+        100,
+        1000,
+        10000
+      ],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "fixed-policy\\hit_below_20\\seed-11",
+      "games": 10000,
+      "transitions": 17958,
+      "checkpoints_checked": [
+        100,
+        1000,
+        10000
+      ],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "fixed-policy\\hit_below_20\\seed-22",
+      "games": 10000,
+      "transitions": 18036,
+      "checkpoints_checked": [
+        100,
+        1000,
+        10000
+      ],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "fixed-policy\\hit_below_20\\seed-33",
+      "games": 10000,
+      "transitions": 17912,
+      "checkpoints_checked": [
+        100,
+        1000,
+        10000
+      ],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_draw_bonus_eps0\\seed-11",
+      "games": 50000,
+      "transitions": 79212,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_draw_bonus_eps0\\seed-22",
+      "games": 50000,
+      "transitions": 80311,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_draw_bonus_eps0\\seed-33",
+      "games": 50000,
+      "transitions": 79132,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_draw_bonus_eps0.2\\seed-11",
+      "games": 50000,
+      "transitions": 75840,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_draw_bonus_eps0.2\\seed-22",
+      "games": 50000,
+      "transitions": 75867,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_draw_bonus_eps0.2\\seed-33",
+      "games": 50000,
+      "transitions": 76156,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_standard_eps0\\seed-11",
+      "games": 50000,
+      "transitions": 79376,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_standard_eps0\\seed-22",
+      "games": 50000,
+      "transitions": 79369,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_standard_eps0\\seed-33",
+      "games": 50000,
+      "transitions": 78728,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_standard_eps0.2\\seed-11",
+      "games": 50000,
+      "transitions": 75470,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_standard_eps0.2\\seed-22",
+      "games": 50000,
+      "transitions": 75805,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "q-learning\\q_standard_eps0.2\\seed-33",
+      "games": 50000,
+      "transitions": 75564,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\hit_below_17\\seed-1011",
+      "games": 10000,
+      "transitions": 16259,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\hit_below_17\\seed-1022",
+      "games": 10000,
+      "transitions": 16270,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\hit_below_17\\seed-1033",
+      "games": 10000,
+      "transitions": 16424,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\hit_below_20\\seed-1011",
+      "games": 10000,
+      "transitions": 17815,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\hit_below_20\\seed-1022",
+      "games": 10000,
+      "transitions": 17955,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\hit_below_20\\seed-1033",
+      "games": 10000,
+      "transitions": 18028,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_draw_bonus_eps0\\seed-1011",
+      "games": 10000,
+      "transitions": 16147,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_draw_bonus_eps0\\seed-1022",
+      "games": 10000,
+      "transitions": 16442,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_draw_bonus_eps0\\seed-1033",
+      "games": 10000,
+      "transitions": 16162,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_draw_bonus_eps0.2\\seed-1011",
+      "games": 10000,
+      "transitions": 15824,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_draw_bonus_eps0.2\\seed-1022",
+      "games": 10000,
+      "transitions": 15591,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_draw_bonus_eps0.2\\seed-1033",
+      "games": 10000,
+      "transitions": 15683,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_standard_eps0\\seed-1011",
+      "games": 10000,
+      "transitions": 16366,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_standard_eps0\\seed-1022",
+      "games": 10000,
+      "transitions": 16317,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_standard_eps0\\seed-1033",
+      "games": 10000,
+      "transitions": 16298,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_standard_eps0.2\\seed-1011",
+      "games": 10000,
+      "transitions": 15362,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_standard_eps0.2\\seed-1022",
+      "games": 10000,
+      "transitions": 15423,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    },
+    {
+      "path": "evaluation\\q_standard_eps0.2\\seed-1033",
+      "games": 10000,
+      "transitions": 16063,
+      "checkpoints_checked": [],
+      "truncated_games": 0,
+      "safety_cutoffs": 0,
+      "excluded_games": 0
+    }
+  ],
+  "plots_source_hashes_checked": 42,
+  "wide_tables_checked": 336,
+  "maximum_tolerance": 1e-12,
+  "cutoff_investigation": "No cutoffs"
+}

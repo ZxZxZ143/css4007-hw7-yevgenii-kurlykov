@@ -1,0 +1,31 @@
+{
+  "config": {
+    "experiment": "required",
+    "policy": "hit_below_20",
+    "seed": 22,
+    "games": 10000,
+    "reward_scheme": "standard",
+    "epsilon": null,
+    "gamma": 1.0,
+    "alpha": 0.1,
+    "action_limit": 100,
+    "environment": "Blackjack-v1",
+    "natural": false,
+    "sab": false
+  },
+  "metrics": {
+    "requested_games": 10000,
+    "completed_games": 10000,
+    "wins": 2940,
+    "losses": 6447,
+    "draws": 613,
+    "truncated_games": 0,
+    "safety_cutoffs": 0,
+    "excluded_games": 0,
+    "win_rate": 0.294,
+    "loss_rate": 0.6447,
+    "draw_rate": 0.0613,
+    "mean_raw_reward": -0.3507,
+    "mean_draw_bonus_utility": -0.32005
+  }
+}

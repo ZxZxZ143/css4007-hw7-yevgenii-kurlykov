@@ -4,7 +4,10 @@
 
 ChatGPT assisted with calculations, explanations and preparation of reference
 answers. Codex assisted with the comparison table, Python implementation,
-testing, photograph review, verification and documentation. The original
+testing, photograph review, verification and documentation. For Part D, Codex
+implemented the experiment runner, ran required and additional simulations,
+independently reconstructed results from logs, and prepared tables and plots.
+The original
 handwriting is preserved; typed corrections and reference-based additions are
 identified separately below. Program comparisons use independent reference
 values, not a claim that every reference entry is visible in the photographs.
@@ -21,7 +24,8 @@ python -m pytest -q
 ```
 
 See [Part C documentation](PART_C.md) for architecture, report descriptions and
-validation. Part D training and frozen-policy evaluation have not been run.
+validation. Part D has separate dependencies and reproduction instructions in
+[PART_D.md](PART_D.md); the Part C runtime still uses only the standard library.
 
 ## Part A — Count states and actions
 
@@ -428,26 +432,267 @@ No timestamps or history were altered.
 | B | All four methods, intermediate tables and comparisons filled | Q-learning pass 2/final Q-table and clarification of ambiguous entries |
 | C | Implemented and numerically verified | Complete handwritten coverage is still needed for a fully evidenced paper/program comparison |
 
-The submission is not claimed fully complete. Part D has not been started.
+The submission is not claimed fully complete because these original-evidence
+and chronology limitations remain. The completed Part D experiments follow.
 
 ## Part D — Simulated games
 
 ### Fixed-policy value estimates
 
-Link the shared logs, checkpoint value tables and visit counts. Explain
-missing states and differences among model-based, Monte Carlo and TD estimates.
+#### Experimental setup
+
+Environment: `gym.make("Blackjack-v1", natural=False, sab=False)`. Actual
+versions: Python **3.13.12**, Gymnasium **1.4.0**, NumPy **2.5.5**, matplotlib
+**3.11.2**, pytest **9.1.1**. Direct dependencies are pinned in
+[requirements.txt](requirements.txt); [requirements-lock.txt](requirements-lock.txt)
+records the full installed set. From the repository root:
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements-lock.txt
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m src.part_d all --smoke
+.venv/Scripts/python.exe -m src.part_d all
+```
+
+The last command runs collection, training, frozen evaluation, reports and
+the independent audit. Separate stages are `fixed`, `train`, `evaluate`,
+`report` and `verify`; `report` reads saved results without retraining.
+Use `--output-dir PATH` for a separate reproduction. Smoke data remains in
+`outputs/part-d-smoke/` and is excluded from all results below. See
+[PART_D.md](PART_D.md) and the [manifest](outputs/part-d/manifest.json).
+
+Gamma=1, alpha=0.1 for TD/Q, and initial V/Q=0. Actions are 0=Stick and 1=Hit.
+All returned decision observations are retained, including sums below 12.
+Training seeds are 11/22/33; evaluation seeds are 1011/1022/1033 respectively.
+Each run uses its own environment, seeded only on the first reset. A separate
+Python action RNG uses the first eight SHA256 bytes of `phase|policy|seed`
+as an unsigned big-endian seed. Epsilon zero disables exploration while
+retaining randomized greedy ties. No hidden environment state is read.
+
+Natural terminal successors become `END`; raw next observations remain in
+the logs. Truncations and the 100-action safety cutoff are separate from
+win/loss/draw. Incomplete episodes are excluded from MC and completed-outcome
+metrics; TD/Q bootstrap from nonterminal cutoff successors. In the actual
+full runs there were **zero truncations, safety cutoffs or excluded games**.
+
+| Stage | Runs | Games per run | Actual games |
+| --- | ---: | ---: | ---: |
+| Fixed-policy data: required Hit-below-20 and additional Hit-below-17 | 6 | 10,000 | 60,000 |
+| Q training: standard/draw-bonus × epsilon 0.2/0 × three seeds | 12 | 50,000 | 600,000 |
+| Frozen evaluation: six policies × three evaluation seeds | 18 | 10,000 | 180,000 |
+| Total, excluding smoke | **36** | | **840,000** |
+
+#### Required fixed policy: Hit-below-20
+
+Model-based evaluation, every-visit MC and TD each consume one pass over
+the same saved games in the same order. Checkpoints follow games 100, 1,000
+and 10,000. The empirical model performs synchronous evaluation to tolerance
+1e-6, capped at 10,000 sweeps; no action maximization is used. Sparse adjacency
+is compiled once per checkpoint. Unobserved pairs and unsupported successors
+remain unknown rather than being replaced with zeros.
+
+| Policy | Checkpoint | Observed states across seeds | Model sweeps across seeds | Converged runs |
+| --- | ---: | --- | --- | ---: |
+| Required Hit-below-20 | 100 | 96 / 116 / 118 | 6 / 6 / 5 | 3/3 |
+| Required Hit-below-20 | 1,000 | 243 / 245 / 247 | 12 / 10 / 11 | 3/3 |
+| Required Hit-below-20 | 10,000 | 280 / 280 / 280 | 11 / 11 / 11 | 3/3 |
+| Additional Hit-below-17 | 100 | 97 / 101 / 106 | 8 / 6 / 5 | 3/3 |
+| Additional Hit-below-17 | 1,000 | 242 / 247 / 241 | 9 / 9 / 9 | 3/3 |
+| Additional Hit-below-17 | 10,000 | 280 / 279 / 280 | 9 / 9 / 9 | 3/3 |
+
+Entries are ordered by seed 11/22/33. All 18 checkpoint models converged on
+their observed source/successor domain, with no unsupported policy pairs or
+successor-affected values in that domain. The 360-cell display grid has explicit
+missing entries: at 10,000 games, 80 per Hit-below-20 run and 80/81/80 for
+Hit-below-17. These cells are not estimated as zero. See
+[checkpoint residuals and coverage](outputs/part-d/tables/checkpoint_summary.csv),
+[method differences at every checkpoint](outputs/part-d/tables/method_differences.csv),
+[long estimates and model files](outputs/part-d/fixed-policy/) and
+[wide value/visit tables](outputs/part-d/tables/fixed-policy/).
+
+For each run, states are selected by final positive visit count: the three
+most frequent and three rarest, with lexicographic tie-breaking. Complete
+trajectories for all selected states and seeds are in
+[selected_states.csv](outputs/part-d/tables/selected_states.csv). Examples from
+seed 11 (display rounded; a dash means missing):
+
+| Policy | State (sum, dealer, ace) | Category | Games | Visits | Model V | MC V | TD V |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Hit-below-20 | (20,10,False) | Frequent | 100 | 6 | 0.33333 | 0.33333 | 0.17290 |
+| Hit-below-20 | (20,10,False) | Frequent | 1,000 | 60 | 0.46667 | 0.46667 | 0.51110 |
+| Hit-below-20 | (20,10,False) | Frequent | 10,000 | 606 | 0.41584 | 0.41584 | 0.43930 |
+| Hit-below-20 | (4,6,False) | Rare | 100 | 0 | — | — | — |
+| Hit-below-20 | (4,6,False) | Rare | 1,000 | 1 | -0.61993 | -1 | 0 |
+| Hit-below-20 | (4,6,False) | Rare | 10,000 | 1 | -0.69283 | -1 | 0 |
+| Hit-below-17 | (20,10,False) | Frequent | 100 | 0 | — | — | — |
+| Hit-below-17 | (20,10,False) | Frequent | 1,000 | 38 | 0.42105 | 0.42105 | 0.45329 |
+| Hit-below-17 | (20,10,False) | Frequent | 10,000 | 514 | 0.43385 | 0.43385 | 0.27907 |
+| Hit-below-17 | (4,9,False) | Rare | 100 | 0 | — | — | — |
+| Hit-below-17 | (4,9,False) | Rare | 1,000 | 1 | -0.73077 | -1 | -0.02710 |
+| Hit-below-17 | (4,9,False) | Rare | 10,000 | 1 | -0.44212 | -1 | -0.02710 |
+
+The frequent terminal Stick state has matching model/MC estimates; constant-step
+TD retains sensitivity to recent outcomes. Rare-state MC/TD values can remain
+unchanged because that state is not revisited, while the model estimate changes
+as successor estimates improve. Numerical convergence of the empirical model
+does not imply accurate estimation of rarely observed states.
 
 ### Q-learning and baseline evaluation
 
 | Training seed | Policy / epsilon | Evaluation seed | Wins | Losses | Draws | Cut-offs | Mean reward |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | Required fixed 20 | 1011 | 2962 | 6462 | 576 | 0 | -0.3500 |
+| 22 | Required fixed 20 | 1022 | 2935 | 6481 | 584 | 0 | -0.3546 |
+| 33 | Required fixed 20 | 1033 | 2950 | 6496 | 554 | 0 | -0.3546 |
+| 11 | Required standard Q / 0.2 | 1011 | 4167 | 4899 | 934 | 0 | -0.0732 |
+| 22 | Required standard Q / 0.2 | 1022 | 4241 | 4843 | 916 | 0 | -0.0602 |
+| 33 | Required standard Q / 0.2 | 1033 | 4188 | 4898 | 914 | 0 | -0.0710 |
+| 11 | Required standard Q / 0 | 1011 | 4115 | 4840 | 1045 | 0 | -0.0725 |
+| 22 | Required standard Q / 0 | 1022 | 4139 | 4952 | 909 | 0 | -0.0813 |
+| 33 | Required standard Q / 0 | 1033 | 4221 | 4874 | 905 | 0 | -0.0653 |
+| 11 | Additional fixed 17 | 1011 | 4060 | 4828 | 1112 | 0 | -0.0768 |
+| 22 | Additional fixed 17 | 1022 | 4078 | 4904 | 1018 | 0 | -0.0826 |
+| 33 | Additional fixed 17 | 1033 | 4029 | 4955 | 1016 | 0 | -0.0926 |
+| 11 | Additional bonus Q / 0.2 | 1011 | 4200 | 4872 | 928 | 0 | -0.0672 |
+| 22 | Additional bonus Q / 0.2 | 1022 | 4254 | 4887 | 859 | 0 | -0.0633 |
+| 33 | Additional bonus Q / 0.2 | 1033 | 4215 | 4899 | 886 | 0 | -0.0684 |
+| 11 | Additional bonus Q / 0 | 1011 | 4152 | 4861 | 987 | 0 | -0.0709 |
+| 22 | Additional bonus Q / 0 | 1022 | 4223 | 4816 | 961 | 0 | -0.0593 |
+| 33 | Additional bonus Q / 0 | 1033 | 4169 | 4951 | 880 | 0 | -0.0782 |
+
+#### Required Q-learning: standard reward
+
+Each epsilon/seed combination starts a fresh zero table and trains for 50,000
+games. Exploration is uniform over two actions; greedy ties are randomized.
+All evaluation tables are frozen: no exploratory branch, updates or dictionary
+insertions. Q values and training counters have identical before/after
+fingerprints. Across all 12 learned-policy evaluation runs there were zero
+decisions in unseen states or with unvisited actions; training tables still
+explicitly retain flags for actions not sampled during training.
+
+At epsilon 0.2, every run visited 560 state-action pairs across 280 observed
+states. Standard epsilon-zero runs visited 538/546/540 pairs, leaving
+22/14/20 actions unvisited in observed states. Initial ties and changing signs
+still produce some exploration at epsilon zero, but coverage is less complete.
+Every unvisited zero is initialization, not evidence of a good action.
+
+Mean frozen raw reward improved relative to fixed 20 for every standard-Q
+seed. Across seeds, epsilon 0.2 averaged **-0.06813**, versus **-0.07303** for
+epsilon zero and **-0.35307** for the required baseline. Epsilon 0.2 was better
+on average, but not on seeds 11 and 33 individually. All means remain negative;
+these finite runs do not establish optimality or statistical significance.
+
+#### Additional fixed policy: Hit-below-17
+
+This policy sticks at 17 or above regardless of usable ace. It used the same
+three methods, checkpoints, 10,000-game data size and standard rewards as the
+required fixed policy. Its separate frozen-evaluation mean raw reward was
+**-0.08400**, improving over fixed 20 on all three seeds. The mean win rate
+rose from **29.49% to 40.56%** and draws from **5.71% to 10.49%**. Sticking
+earlier avoids many risky draws, although this threshold is not claimed optimal.
+
+#### Additional Q-learning: draw reward +0.5
+
+Only naturally terminated draws receive +0.5; wins/losses remain +1/-1 and
+nonterminal Hit remains zero. Raw and transformed rewards are logged separately.
+Training reward curves therefore optimize a different objective. Frozen
+evaluation reports both metrics for every policy:
+
+```text
+raw mean = (wins - losses) / completed games
+bonus utility = (wins + 0.5 × draws - losses) / completed games
+```
+
+| Policy | Raw reward, mean ± sample SD | Bonus utility, mean ± sample SD | Win rate | Loss rate | Draw rate |
+| --- | --- | --- | ---: | ---: | ---: |
+| Required fixed 20 | -0.35307 ± 0.00266 | -0.32450 ± 0.00295 | 29.49% | 64.80% | 5.71% |
+| Additional fixed 17 | -0.08400 ± 0.00799 | -0.03157 ± 0.01030 | 40.56% | 48.96% | 10.49% |
+| Required standard Q, epsilon 0.2 | -0.06813 ± 0.00696 | -0.02207 ± 0.00667 | 41.99% | 48.80% | 9.21% |
+| Required standard Q, epsilon 0 | -0.07303 ± 0.00801 | -0.02538 ± 0.00906 | 41.58% | 48.89% | 9.53% |
+| Additional bonus Q, epsilon 0.2 | -0.06630 ± 0.00267 | -0.02175 ± 0.00205 | 42.23% | 48.86% | 8.91% |
+| Additional bonus Q, epsilon 0 | -0.06947 ± 0.00953 | -0.02233 ± 0.01150 | 41.81% | 48.76% | 9.43% |
+
+Across seeds, the bonus improved raw reward by **0.00183** at epsilon 0.2 and
+**0.00357** at epsilon zero; bonus utility improved by **0.00032** and
+**0.00305**, respectively. Win rates rose by approximately 0.24 and 0.23
+percentage points, while draw rates fell by 0.30 and 0.10 points. The observed
+policy therefore did not simply produce more draws. Greedy action sets changed
+in 49/32/33 of 280 jointly visited states at epsilon 0.2, and 32/30/35 at
+epsilon zero, relative to the standard series.
+
+The bonus was worse than its standard counterpart on seed 22 at epsilon 0.2
+and seed 33 at epsilon zero under both reward metrics. The small mean gains
+are not consistent per-seed improvements. Reward schemes also use separate
+action RNG streams, and policies consume environment randomness differently;
+these comparisons do not isolate a precise causal reward effect or establish
+statistical significance. See [all evaluation metrics](outputs/part-d/tables/evaluation.csv),
+[mean/SD/range](outputs/part-d/tables/evaluation_aggregate.csv) and
+[policy changes](outputs/part-d/tables/policy_changes.csv).
 
 ### Plots and learned policies
 
-Link training curves, Q-tables, hit/stick policy tables and state-action counts.
-Separate usable-ace and no-usable-ace results.
+All **42 figures** are saved as PNG and SVG, with source paths and hashes in
+the [plot index](outputs/part-d/plots/index.json). Missing V/policy cells are gray,
+not zero-colored; comparable V plots use [-1,1] and Q margins use [-2,2].
+Training uses unsmoothed, nonoverlapping 1,000-game blocks. Individual seeds
+remain visible in both training and frozen-evaluation plots.
+
+- Fixed 20, seed 11: [no usable ace](outputs/part-d/plots/fixed-values-hit_below_20-seed11-ace0.png), [usable ace](outputs/part-d/plots/fixed-values-hit_below_20-seed11-ace1.png), [visits](outputs/part-d/plots/fixed-visits-hit_below_20-seed11-ace0.png).
+- Fixed 17, seed 11: [no usable ace](outputs/part-d/plots/fixed-values-hit_below_17-seed11-ace0.png), [usable ace](outputs/part-d/plots/fixed-values-hit_below_17-seed11-ace1.png).
+- Standard training: [epsilon 0.2](outputs/part-d/plots/training-q_standard_eps0.2.png), [epsilon zero](outputs/part-d/plots/training-q_standard_eps0.png).
+- Bonus training, raw and learning reward separately: [epsilon 0.2](outputs/part-d/plots/training-q_draw_bonus_eps0.2.png), [epsilon zero](outputs/part-d/plots/training-q_draw_bonus_eps0.png).
+- Final policy examples, both ace panels: [standard Q](outputs/part-d/plots/q-policy-q_standard_eps0.2-seed11.png), [bonus Q](outputs/part-d/plots/q-policy-q_draw_bonus_eps0.2-seed11.png).
+- Frozen evaluation: [raw reward and common bonus utility](outputs/part-d/plots/evaluation-rewards.png), [win/loss/draw rates](outputs/part-d/plots/evaluation-outcomes.png).
+- [All Q values, counts, status flags, logs and block curves](outputs/part-d/q-learning/), [wide policy/Q/visit tables](outputs/part-d/tables/q-learning/), [frozen logs](outputs/part-d/evaluation/).
+
+All seeds, ace panels and checkpoints are available through the plot index
+and result directories; the example links above do not replace those results.
+Wide policy cells are 0=Stick, 1=Hit, 2=Tie, with blanks for unseen states.
+Full float precision is retained in source CSV/JSON; displayed numbers are rounded.
 
 ### Explain your results
 
-Address prediction versus control, terminal updates, usable aces, exploration,
-coverage, variation across seeds and whether the learned policy improved.
+The model learns transition probabilities and mean rewards, then evaluates a
+fixed policy. MC learns V from complete returns; TD learns V from one-step
+bootstrapped targets. Q-learning learns Q and controls action choice through
+maximization. Zero continuation at natural terminals prevents bootstrapping
+from a nonplayable final observation. The usable-ace flag changes successor
+sums and bust risk; separate panels show different learned action patterns.
+
+Exploration improves action coverage, while sparse observations leave uncertain
+estimates and seed-dependent policies. Constant alpha keeps TD/Q sensitive to
+recent samples. Standard Q clearly improved the required weak baseline on
+these seeds; its advantage over fixed 17 was much smaller. Bonus training
+changed policies and the objective but did not consistently improve individual
+seeds or increase draws. No finite-sample result is presented as an optimal
+policy or a guarantee of future gains.
+
+### Independent verification and remaining limitations
+
+The independent audit reread **1,327,789 transitions** across all **840,000
+games**. It reconstructed model counts/probabilities/rewards and checkpoint
+solutions, every MC return, scalar TD/Q updates, seeded action choices,
+training counters, frozen fingerprints, episode/block/aggregate metrics and
+all **336 wide tables**. All checks passed at absolute tolerance 1e-12.
+Plot-source hashes were checked for all 42 figures. The complete smoke flow
+and short repeated-seed reproducibility tests also passed.
+
+All **36 tests passed**. Part C replay was rerun into a temporary directory:
+301 comparisons, zero mismatches, maximum difference
+`2.7755575615628914e-17`; all ten numerical CSV reports matched the saved
+Part C results. Original CSVs, photos and Part C artifacts were preserved.
+
+Evidence: [full audit](outputs/part-d/verification/audit.json),
+[Part C regression](outputs/part-d/verification/part_c_regression.json),
+[manifest and protected hashes](outputs/part-d/manifest.json),
+[visual figure review](outputs/part-d/verification/visual_review.md),
+[short reproducibility check](outputs/part-d/verification/reproducibility.json)
+and [tests/integrity](outputs/part-d/verification/tests_and_integrity.json).
+Compressed UTF-8 JSONL retains every transition, and episode CSVs retain all
+outcomes. No training run or unsuccessful comparison was dropped.
+
+Parts A–C's missing handwritten pages and implementation-chronology limitation
+remain as documented above. Completion of Part D does not make the entire
+homework fully evidenced or ready for submission. The experiment and verification
+stage left all changes local; publication is a separate subsequent step.

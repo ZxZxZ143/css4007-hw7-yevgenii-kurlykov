@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "configuration": {
+    "experiment": "validation",
+    "policy": "q_draw_bonus_eps0.2",
+    "seed": 11,
+    "games": 50,
+    "reward_scheme": "draw_bonus",
+    "epsilon": 0.2,
+    "gamma": 1.0,
+    "alpha": 0.1,
+    "action_limit": 100,
+    "environment": "Blackjack-v1",
+    "natural": false,
+    "sab": false
+  },
+  "repetitions": 2,
+  "excluded_from_full_experiment_totals": true,
+  "runs": [
+    {
+      "logical_log_sha256": "d013243bb8932a5ad0cfff7a031716a40a3823346dbbb5568988c4c09ddfdf44",
+      "q_sha256": "6f9d385079273cac67a139d2f419d9928b97b9e670fbb35016dc16a69cab4e1e",
+      "episodes_sha256": "2b1d201d5eba195fb0e0047e4d82195747eb37eda6bca6e1735a8b6958539c53"
+    },
+    {
+      "logical_log_sha256": "d013243bb8932a5ad0cfff7a031716a40a3823346dbbb5568988c4c09ddfdf44",
+      "q_sha256": "6f9d385079273cac67a139d2f419d9928b97b9e670fbb35016dc16a69cab4e1e",
+      "episodes_sha256": "2b1d201d5eba195fb0e0047e4d82195747eb37eda6bca6e1735a8b6958539c53"
+    }
+  ],
+  "gzip_container_timestamps_ignored": true
+}

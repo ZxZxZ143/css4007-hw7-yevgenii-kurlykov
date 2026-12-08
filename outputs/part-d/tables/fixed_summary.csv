@@ -1,0 +1,7 @@
+policy,seed,experiment,requested_games,completed_games,wins,losses,draws,truncated_games,safety_cutoffs,excluded_games,win_rate,loss_rate,draw_rate,mean_raw_reward,mean_draw_bonus_utility
+hit_below_17,11,additional,10000,10000,4174,4792,1034,0,0,0,0.4174,0.4792,0.1034,-0.0618,-0.0101
+hit_below_17,22,additional,10000,10000,4099,4814,1087,0,0,0,0.4099,0.4814,0.1087,-0.0715,-0.01715
+hit_below_17,33,additional,10000,10000,4043,4918,1039,0,0,0,0.4043,0.4918,0.1039,-0.0875,-0.03555
+hit_below_20,11,required,10000,10000,2991,6415,594,0,0,0,0.2991,0.6415,0.0594,-0.3424,-0.3127
+hit_below_20,22,required,10000,10000,2940,6447,613,0,0,0,0.294,0.6447,0.0613,-0.3507,-0.32005
+hit_below_20,33,required,10000,10000,2904,6489,607,0,0,0,0.2904,0.6489,0.0607,-0.3585,-0.32815

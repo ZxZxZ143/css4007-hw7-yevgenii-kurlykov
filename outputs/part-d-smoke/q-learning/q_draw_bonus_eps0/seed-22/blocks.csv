@@ -1,0 +1,2 @@
+start_game,end_game,requested_games,completed_games,wins,losses,draws,truncated_games,safety_cutoffs,excluded_games,win_rate,loss_rate,draw_rate,mean_raw_reward,mean_draw_bonus_utility,mean_learning_reward
+1,200,200,200,58,126,16,0,0,0,0.29,0.63,0.08,-0.34,-0.3,-0.3

@@ -1,0 +1,34 @@
+{
+  "config": {
+    "experiment": "additional",
+    "policy": "q_draw_bonus_eps0.2",
+    "seed": 11,
+    "games": 200,
+    "reward_scheme": "draw_bonus",
+    "epsilon": 0.2,
+    "gamma": 1.0,
+    "alpha": 0.1,
+    "action_limit": 100,
+    "environment": "Blackjack-v1",
+    "natural": false,
+    "sab": false
+  },
+  "metrics": {
+    "requested_games": 200,
+    "completed_games": 200,
+    "wins": 65,
+    "losses": 118,
+    "draws": 17,
+    "truncated_games": 0,
+    "safety_cutoffs": 0,
+    "excluded_games": 0,
+    "win_rate": 0.325,
+    "loss_rate": 0.59,
+    "draw_rate": 0.085,
+    "mean_raw_reward": -0.265,
+    "mean_draw_bonus_utility": -0.2225
+  },
+  "action_rng_seed": 1322207383382656825,
+  "blocks": 1000,
+  "learned_state_actions": 185
+}

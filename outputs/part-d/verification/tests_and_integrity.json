@@ -1,0 +1,8 @@
+{
+  "tests_passed": 36,
+  "head_unchanged": true,
+  "index_empty": true,
+  "protected_files_checked": 27,
+  "documentation_links": "all valid",
+  "censored_td_display_regression": "successor-only initialized value remains missing"
+}

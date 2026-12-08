@@ -1,0 +1,12 @@
+{
+  "sweeps": 9,
+  "residual": 1.3598723258567702e-09,
+  "supported_converged": true,
+  "converged": true,
+  "unsupported_policy_pairs": 0,
+  "successor_affected": 0,
+  "direct_unsupported": [],
+  "propagated_unsupported": [],
+  "evaluation_domain": "observed source states and nonterminal successors",
+  "domain_size": 247
+}

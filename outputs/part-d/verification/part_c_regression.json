@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "comparisons": 301,
+  "mismatches": 0,
+  "maximum_absolute_difference": 2.7755575615628914e-17,
+  "original_outputs_unchanged": true,
+  "replay_directory": "temporary directory removed after comparison"
+}

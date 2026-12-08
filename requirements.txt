@@ -1,2 +1,5 @@
-# Runtime uses the Python standard library only.
+# Part C runtime uses only the standard library. Part D dependencies:
 pytest==9.1.1
+gymnasium==1.4.0
+numpy==2.5.5
+matplotlib==3.11.2
